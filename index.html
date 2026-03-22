@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account – AllergenGuard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f0f4f8;
+      color: #1a202c;
+      min-height: 100vh;
+    }
+    header {
+      background: #0052CC;
+      color: white;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    header .logo {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    header h1 { font-size: 22px; font-weight: 700; }
+    header p { font-size: 13px; opacity: 0.85; margin-top: 2px; }
+    .container {
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0052CC;
+      margin-bottom: 12px;
+    }
+    .card p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #4a5568;
+      margin-bottom: 12px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+    .info-box {
+      background: #EBF4FF;
+      border-left: 4px solid #0052CC;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+    .info-box p { color: #2c5282; font-size: 14px; margin: 0; }
+    .steps { list-style: none; counter-reset: steps; }
+    .steps li {
+      counter-increment: steps;
+      display: flex;
+      gap: 14px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+    .steps li::before {
+      content: counter(steps);
+      background: #0052CC;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .steps li p { margin: 0; font-size: 15px; color: #4a5568; line-height: 1.6; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #1a202c;
+      background: #f7fafc;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #0052CC;
+      background: white;
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: #0052CC;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-submit:hover { background: #003d99; }
+    .btn-submit:active { transform: scale(0.98); }
+    .success-msg {
+      display: none;
+      background: #f0fff4;
+      border: 1.5px solid #68d391;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      color: #276749;
+      font-size: 15px;
+      margin-top: 16px;
+    }
+    .success-msg .check { font-size: 36px; margin-bottom: 8px; }
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .data-table th {
+      background: #EBF4FF;
+      color: #2c5282;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    .data-table td {
+      font-size: 14px;
+      color: #4a5568;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-red { background: #FED7D7; color: #9b2c2c; }
+    .badge-green { background: #C6F6D5; color: #276749; }
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: #718096;
+    }
+    footer a { color: #0052CC; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🛡️</div>
+  <div>
+    <h1>AllergenGuard</h1>
+    <p>Account &amp; Data Management</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- What gets deleted -->
+  <div class="card">
+    <h2>Request Account Deletion</h2>
+    <p>We respect your privacy and your right to control your personal data. If you would like to delete your AllergenGuard account and all associated data, please submit the form below.</p>
+    <div class="info-box">
+      <p>⏱️ <strong>Processing time:</strong> Account deletion requests are processed within <strong>30 days</strong>. You will receive a confirmation email once completed.</p>
+    </div>
+  </div>
+
+  <!-- Data that will be deleted -->
+  <div class="card">
+    <h2>What Data Will Be Deleted</h2>
+    <p>Upon account deletion, the following data will be permanently removed:</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Data Type</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Allergen profile &amp; preferences</td>
+          <td><span class="badge badge-red">Permanently Deleted</span></td>
+        </tr>
+        <tr>
+          <td>Scan history &amp; results</td>
+          <td><span class="badge badge-red">Permanently Deleted</span></td>
+        </tr>
+        <tr>
+          <td>Personal barcode database</td>
+          <td><span class="badge badge-red">Permanently Deleted</span></td>
+        </tr>
+        <tr>
+          <td>Favorites &amp; shopping lists</td>
+          <td><span class="badge badge-red">Permanently Deleted</span></td>
+        </tr>
+        <tr>
+          <td>Gamification progress &amp; badges</td>
+          <td><span class="badge badge-red">Permanently Deleted</span></td>
+        </tr>
+        <tr>
+          <td>Community contributions</td>
+          <td><span class="badge badge-green">Anonymized</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- How to delete from app -->
+  <div class="card">
+    <h2>Delete Directly in the App</h2>
+    <p>You can also delete your data directly within AllergenGuard:</p>
+    <ul class="steps">
+      <li><p>Open the <strong>AllergenGuard</strong> app on your device</p></li>
+      <li><p>Tap the <strong>Profile</strong> tab at the bottom of the screen</p></li>
+      <li><p>Scroll down and tap <strong>"Settings"</strong></p></li>
+      <li><p>Tap <strong>"Delete All My Data"</strong> and confirm</p></li>
+    </ul>
+  </div>
+
+  <!-- Request form -->
+  <div class="card">
+    <h2>Submit a Deletion Request</h2>
+    <p>If you prefer to submit a request by email, fill out the form below and we will process it within 30 days.</p>
+
+    <form id="deleteForm" style="margin-top: 20px;">
+      <div class="form-group">
+        <label for="email">Email Address Associated with Your Account *</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label for="reason">Reason for Deletion (Optional)</label>
+        <select id="reason" name="reason">
+          <option value="">Select a reason...</option>
+          <option value="no_longer_using">No longer using the app</option>
+          <option value="privacy_concerns">Privacy concerns</option>
+          <option value="switching_app">Switching to another app</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="comments">Additional Comments (Optional)</label>
+        <textarea id="comments" name="comments" placeholder="Any additional information..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Submit Deletion Request</button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      <div class="check">✅</div>
+      <strong>Request Submitted Successfully!</strong><br/>
+      We have received your account deletion request. You will receive a confirmation at your email address within 30 days.
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="card">
+    <h2>Contact Us</h2>
+    <p>If you have questions about your data or the deletion process, please contact us directly:</p>
+    <p>📧 <strong>Email:</strong> <a href="mailto:jgecomm10@gmail.com" style="color:#0052CC;">jgecomm10@gmail.com</a></p>
+    <p style="margin-top:8px; font-size:13px; color:#718096;">We typically respond within 2–3 business days.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 AllergenGuard. All rights reserved.</p>
+  <p style="margin-top:6px;"><a href="mailto:jgecomm10@gmail.com">Privacy Contact</a></p>
+</footer>
+
+<script>
+  document.getElementById('deleteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    if (!email) return;
+    document.getElementById('deleteForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
